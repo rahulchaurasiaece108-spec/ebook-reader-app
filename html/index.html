@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookVerse — Your Digital Reading Room</title>
+  <meta name="description" content="BookVerse is a curated e-book library where you can discover, read, and track books across every genre." />
+
+  <!-- Google Fonts: Fraunces for display headings, Inter for body/UI text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS: style.css holds global rules (variables, nav, footer, buttons) shared by every page -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/books.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Navbar is injected here at runtime by components.js -> renderNavbar() -->
+  <header id="navbar-placeholder"></header>
+
+  <main>
+
+    <!-- HERO SECTION: the page's thesis statement -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">A quieter corner of the internet</p>
+        <h1 class="hero-title">Your next book is already on the shelf.</h1>
+        <p class="hero-subtitle">
+          Browse hundreds of titles, pick up exactly where you left off,
+          and build a library that's actually yours.
+        </p>
+
+        <!-- Search form: id used by search.js to attach an instant-search listener -->
+        <form class="hero-search" id="hero-search-form" role="search">
+          <input
+            type="text"
+            id="hero-search-input"
+            placeholder="Search by title or author…"
+            aria-label="Search books"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FEATURED BOOKS: populated dynamically by books.js using fetch + array methods -->
+    <section class="section" id="featured-books-section">
+      <div class="section-header">
+        <h2>Featured Books</h2>
+        <a href="books.html" class="section-link">Browse all →</a>
+      </div>
+      <!-- books.js will inject <article class="book-card"> elements here -->
+      <div class="book-grid" id="featured-books-grid" aria-live="polite">
+        <p class="loading-text">Loading featured books…</p>
+      </div>
+    </section>
+
+    <!-- POPULAR CATEGORIES: static shelf-tab styled links, each pre-filters books.html -->
+    <section class="section section-alt" id="categories-section">
+      <div class="section-header">
+        <h2>Popular Categories</h2>
+      </div>
+      <div class="category-grid" id="category-grid">
+        <!-- Each tab's data-category value maps to the "category" field in books.json -->
+        <a href="books.html?category=Fiction" class="category-tab tab-navy">Fiction</a>
+        <a href="books.html?category=Science" class="category-tab tab-teal">Science</a>
+        <a href="books.html?category=Technology" class="category-tab tab-gold">Technology</a>
+        <a href="books.html?category=History" class="category-tab tab-navy">History</a>
+        <a href="books.html?category=Biography" class="category-tab tab-teal">Biography</a>
+        <a href="books.html?category=Fantasy" class="category-tab tab-gold">Fantasy</a>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="section" id="new-arrivals-section">
+      <div class="section-header">
+        <h2>New Arrivals</h2>
+        <a href="books.html?sort=newest" class="section-link">See all →</a>
+      </div>
+      <div class="book-grid" id="new-arrivals-grid" aria-live="polite">
+        <p class="loading-text">Loading new arrivals…</p>
+      </div>
+    </section>
+
+    <!-- TOP RATED BOOKS -->
+    <section class="section section-alt" id="top-rated-section">
+      <div class="section-header">
+        <h2>Top Rated</h2>
+        <a href="books.html?sort=rating" class="section-link">See all →</a>
+      </div>
+      <div class="book-grid" id="top-rated-grid" aria-live="polite">
+        <p class="loading-text">Loading top rated books…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer is injected here at runtime by components.js -> renderFooter() -->
+  <footer id="footer-placeholder"></footer>
+
+  <!-- SCRIPT LOADING ORDER MATTERS:
+       1. storage.js   -> localStorage helpers, other scripts depend on this
+       2. components.js -> builds navbar/footer, needed on every page
+       3. theme.js     -> dark/light mode, reads storage.js
+       4. books.js     -> fetches data, renders homepage sections
+       5. search.js    -> hooks into the hero search form
+       6. app.js       -> page-specific entry point, runs last, calls the above -->
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

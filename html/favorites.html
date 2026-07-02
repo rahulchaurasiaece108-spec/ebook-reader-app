@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Favorites — BookVerse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/books.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <header id="navbar-placeholder"></header>
+
+  <main>
+    <section class="page-heading">
+      <h1>My Favorites</h1>
+      <p>Books you've saved for later, stored right in your browser.</p>
+    </section>
+
+    <!-- Shown only when favorites localStorage array is empty -->
+    <div class="empty-state" id="favorites-empty-state" hidden>
+      <p>You haven't favorited any books yet.</p>
+      <a href="books.html" class="btn btn-primary">Browse the Library</a>
+    </div>
+
+    <!-- favorites.js reads the saved id list from storage.js, cross-references
+         books.json with Array.filter(), and renders matching cards here -->
+    <section class="book-grid" id="favorites-grid" aria-live="polite"></section>
+  </main>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

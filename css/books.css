@@ -1,0 +1,295 @@
+/* =========================================================
+   BOOKVERSE — BOOKS-SPECIFIC STYLES
+   Book grid/cards, toolbar & filters (books.html), and the
+   book-detail layout (book.html). Kept separate from style.css
+   because these rules only ever apply on book-related pages.
+   ========================================================= */
+
+/* ---------- BOOK GRID ---------- */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+/* ---------- BOOK CARD ---------- */
+.book-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+  /* Card entrance animation, staggered via inline --delay set by books.js */
+  animation: card-in 0.5s ease both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.book-card-cover {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background-color: var(--color-navy);
+}
+
+.book-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.book-card:hover .book-card-cover img {
+  transform: scale(1.06);
+}
+
+/* Favorite button floats on top-right of the cover */
+.favorite-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-navy);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.favorite-toggle:hover {
+  transform: scale(1.15);
+}
+
+.favorite-toggle.is-favorited {
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.book-card-body {
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.book-card-category {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-teal);
+  font-weight: 600;
+}
+
+.book-card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.book-card-author {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.book-card-rating {
+  color: var(--color-gold-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.book-card-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  /* Clamp description to 2 lines so cards stay equal height */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: var(--space-xs);
+}
+
+.book-card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.book-card-actions .btn {
+  flex: 1;
+  text-align: center;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- TOOLBAR (books.html) ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-surface);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-md);
+  position: sticky;
+  top: 72px; /* sits just below the sticky navbar */
+  z-index: 50;
+  box-shadow: var(--shadow-card);
+}
+
+.toolbar-search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.toolbar-search input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+}
+
+.toolbar-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.toolbar-filters select {
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  cursor: pointer;
+}
+
+.result-count {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-sm);
+}
+
+.no-results {
+  text-align: center;
+  padding: var(--space-xl) 0;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* ---------- BOOK DETAIL PAGE (book.html) ---------- */
+.book-detail {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.book-detail-cover img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.book-detail-info h1 {
+  font-size: 2rem;
+  margin: var(--space-xs) 0 4px;
+}
+
+.detail-author {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.detail-rating {
+  color: var(--color-gold-dark);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.detail-description {
+  margin-bottom: var(--space-md);
+  max-width: 60ch;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.progress-wrapper {
+  max-width: 320px;
+}
+
+.progress-label {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 4px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-gold);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* ---------- EMPTY STATE (favorites.html) ---------- */
+.empty-state {
+  text-align: center;
+  padding: var(--space-xl) 0;
+  color: var(--color-text-secondary);
+}
+
+.empty-state p {
+  margin-bottom: var(--space-sm);
+}

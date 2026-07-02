@@ -1,0 +1,128 @@
+/* =========================================================
+   BOOKVERSE — RESPONSIVE RULES
+   Every media query in the project lives here (not scattered
+   across style.css/books.css/profile.css). This makes it easy
+   to audit breakpoints in one place — a common code review ask.
+
+   Breakpoints:
+     Desktop : > 1024px (default styles, no query needed)
+     Tablet  : 768px - 1024px
+     Mobile  : < 768px
+   ========================================================= */
+
+/* ---------- TABLET (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+
+  .book-detail {
+    grid-template-columns: 260px 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+/* ---------- MOBILE NAV + GENERAL MOBILE (<= 768px) ---------- */
+@media (max-width: 768px) {
+  main {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  /* Collapse nav links into a dropdown toggled by components.js */
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-navy);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-sm) var(--space-lg);
+    gap: var(--space-sm);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition);
+  }
+
+  .navbar-links.open {
+    max-height: 300px;
+    padding-bottom: var(--space-md);
+  }
+
+  .hero {
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  .hero-search {
+    flex-direction: column;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  /* Book detail collapses to a single column, image on top */
+  .book-detail {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .book-detail-cover img {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    position: static; /* sticky toolbar gets awkward on short mobile viewports */
+  }
+
+  .toolbar-filters {
+    flex-direction: column;
+  }
+
+  .toolbar-filters select {
+    width: 100%;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .progress-item {
+    grid-template-columns: 50px 1fr;
+  }
+
+  .progress-percent {
+    grid-column: 1 / -1;
+    text-align: right;
+  }
+}
+
+/* ---------- SMALL MOBILE (<= 480px) ---------- */
+@media (max-width: 480px) {
+  .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .hero-title {
+    font-size: 1.7rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-card-actions {
+    flex-direction: column;
+  }
+}

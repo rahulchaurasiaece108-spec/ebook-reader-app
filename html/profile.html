@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — BookVerse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/books.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <header id="navbar-placeholder"></header>
+
+  <main>
+    <!-- PROFILE HEADER -->
+    <section class="profile-header">
+      <div class="profile-avatar" id="profile-avatar" aria-hidden="true"></div>
+      <div>
+        <!-- Editable in place; profile.js saves the name to localStorage on blur -->
+        <h1 id="profile-name" contenteditable="true" spellcheck="false">Reader</h1>
+        <p class="profile-subtitle">Member of BookVerse</p>
+      </div>
+    </section>
+
+    <!-- STATS: each number computed by profile.js from storage.js data -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-number" id="stat-books-read">0</span>
+        <span class="stat-label">Books Read</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="stat-favorites-count">0</span>
+        <span class="stat-label">Favorite Books</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="stat-in-progress">0</span>
+        <span class="stat-label">Currently Reading</span>
+      </div>
+    </section>
+
+    <!-- READING PROGRESS LIST -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Reading Progress</h2>
+      </div>
+      <div id="reading-progress-list" class="progress-list">
+        <p class="empty-text" id="progress-empty-text">No books in progress yet.</p>
+      </div>
+    </section>
+
+    <!-- RECENTLY VIEWED -->
+    <section class="section section-alt">
+      <div class="section-header">
+        <h2>Recently Viewed</h2>
+      </div>
+      <div class="book-grid" id="recently-viewed-grid">
+        <p class="empty-text" id="recent-empty-text">Books you view will show up here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
